@@ -23,7 +23,7 @@ The original folder had no `.git`, remote, project task file, or checked-in road
 | Photo/replay | Photo controls use CSS backdrop overlays; export calls canvas `toDataURL`. Replay stores partial flight frames. | Export omits CSS grade/blur and DOM watermark; replay omits environmental state and is not interpolated. Advertised true free camera/DoF/motion blur need acceptance. |
 | Performance | Four presets scale terrain radius, segments, vegetation, shadow maps, particles and DPR. FPS HUD exists. | Smoke observations varied roughly 30–61 FPS in a small preview; not a sustained HP Envy/integrated-GPU benchmark. FPS uses capped delta and can overstate slow performance. |
 | Configuration | No Cesium code, token UI, real token or `.env` existed. An inert `.env.example` was added for future integration. | Missing/invalid token, network, quota and coverage handling cannot be tested until implemented. No paid service was enabled. |
-| Deployment | Relative Vite base and GitHub Pages Actions workflow exist. | Repository and Pages deployment must be verified separately; presence of workflow is not proof of publication. |
+| Deployment | Relative Vite base and GitHub Pages Actions workflow exist. | Initial prototype build/deploy succeeded; published flight smoke checks passed. Workflow runtime maintenance remains open (AV-24), as does full feature acceptance. |
 
 ## Checks actually run
 
@@ -40,6 +40,16 @@ The original folder had no `.git`, remote, project task file, or checked-in road
 The current application does not use an external geographic account, so no account quota or token restrictions could be inspected. Do not treat that absence as a configured free-tier setup. On the review date, the [official Cesium pricing page](https://cesium.com/platform/cesium-ion/pricing/) advertised a free individual Community plan for personal/non-commercial use, with metered limits. Confirm the current plan and dataset allowances in the owner's account before integration; free does not mean unlimited or commercial permission.
 
 The [official token guide](https://cesium.com/learn/ion/cesium-ion-access-tokens/) recommends restricting scopes, assets and allowed URLs. `VITE_` values are public in frontend builds. Never use administration/write credentials in the application. The [photorealistic guide](https://cesium.com/learn/cesiumjs-learn/cesiumjs-photorealistic-3d-tiles/) disables the default globe when using Google tiles. The [official AI flight tutorial](https://cesium.com/learn/cesiumjs-learn/build-a-flight-simulator-with-cesiumjs-using-ai/) is a future implementation reference, not evidence this project already follows it.
+
+## Publication evidence
+
+The public repository is [iamprasannad/PD-AeroVerse](https://github.com/iamprasannad/PD-AeroVerse). Source publication commit `442bd69044d5bb4b6a4e59d99a8ceb1301f821a6` was read back from GitHub `main`; its tree `6db7aff8d4999fb5fc25f9c86025eed5d43cf433` matched the staged local snapshot exactly. The original Antigravity workspace was connected to this remote with a clean working tree, preserving simulator files.
+
+[Pages workflow run 46246863478](https://github.com/iamprasannad/PD-AeroVerse/actions/runs/46246863478) succeeded in 47 seconds (build 31 seconds, deploy 9 seconds). The live prototype is [https://iamprasannad.github.io/PD-AeroVerse/](https://iamprasannad.github.io/PD-AeroVerse/). In the deployed browser: skipped intro, opened hangar, searched/selected Rafale, toggled canopy, entered cockpit, increased throttle (8% to 53%), toggled gear, opened/closed map, returned to menu, launched airborne, applied pitch (about 1° to 16°), observed changing altitude/speed/distance, switched Chase camera and paused. Captured console warnings/errors were empty. This verifies representative prototype behavior, not all master-prompt acceptance. One transient deployed HUD reading was 22 FPS; no target-device benchmark or minimum FPS claim is supported.
+
+The workflow reported two Node.js 20 action-runtime deprecation warnings. They did not block deployment; AV-24 tracks updating supported action/runtime versions and re-verification. Follow-up documentation commits do not alter the audited simulator implementation.
+
+The site, all four linked JavaScript bundles, its linked stylesheet and `third-party-notices.txt` returned HTTP 200 from the public repository subpath.
 
 ## Release decision
 
